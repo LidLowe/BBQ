@@ -2,7 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="bfe0690e-24c2-4d04-b30d-872771836469" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/bb84/Alice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bb84/Alice.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bb84/BB84.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bb84/Eve.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/common/random/Random.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/common/random/Random.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

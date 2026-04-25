@@ -4,26 +4,21 @@ import common.random.Random;
 import quantum.Basis;
 import quantum.Photon;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Alice
 {
-    public static List<Photon> generatePhotons(int bitLen)
-    {
-        List<Photon> photons = new ArrayList<>();
+    public static Photon[] photons;
 
-        String randomBasis = Random.generateBits(bitLen);
-        String randomBits = Random.generateBits(bitLen);
+    public static void generatePhotons(int bitLen)
+    {
+        photons = new Photon[bitLen];
+
+        int[] bases = Random.generateBits(bitLen);
+        int[] bits = Random.generateBits(bitLen);
 
         for (int i = 0; i < bitLen; i++)
         {
-            Basis basis = randomBasis.charAt(i) == '0' ? Basis.RECTILINEAR : Basis.DIAGONAL;
-            int bit = Integer.parseInt(randomBits.substring(i, i + 1));
-
-            photons.add(new Photon(bit, basis));
+            Photon photon = new Photon(bits[i], bases[i] == 0? Basis.RECTILINEAR : Basis.DIAGONAL);
+            photons[i] = photon;
         }
-
-        return photons;
     }
 }

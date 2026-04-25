@@ -2,6 +2,9 @@ package common.random;
 
 import common.encoding.Encoding;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Random
 {
     private static long seed;
@@ -20,7 +23,7 @@ public class Random
         }
     }
 
-    public static byte[] generateBytes(int bitLen)
+    private static byte[] generateBytes(int bitLen)
     {
         byte[] result;
 
@@ -42,10 +45,23 @@ public class Random
         return result;
     }
 
-    public static String generateBits(int bitLen)
+    public static int[] generateBits(int bitLen)
     {
-        byte[] bytes = Random.generateBytes(bitLen);
+        int[] result = new int[bitLen];
 
-        return Encoding.byteArrToBin(bytes).substring(0, bitLen);
+        byte[] bytes = Random.generateBytes(bitLen);
+        String bits = Encoding.byteArrToBin(bytes).substring(0, bitLen);
+
+        for (int i = 0; i < bitLen; i++)
+        {
+            result[i] = Integer.parseInt(bits.substring(i, i + 1));
+        }
+
+        return result;
+    }
+
+    public static int generateBit()
+    {
+        return generateBits(1)[0];
     }
 }

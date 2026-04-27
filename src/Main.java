@@ -122,9 +122,9 @@ public class Main
 
             try
             {
-                int num = Integer.parseInt(scanner.next());
+                double num = Double.parseDouble(scanner.next());
 
-                if (num <= 0)
+                if (num <= 1)
                 {
                     CHECK_RATE = num;
                     break;

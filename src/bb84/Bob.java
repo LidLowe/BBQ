@@ -1,5 +1,6 @@
 package bb84;
 
+import bb84.statistics.Statistics;
 import common.random.Random;
 import quantum.Basis;
 import quantum.Photon;
@@ -8,6 +9,10 @@ public class Bob
 {
     public static int[] measuredBits;
     public static int[] bases;
+
+    /* BASIS MATCH RATE STATISTICS */
+    private static int stat_total_bases = 0;
+    private static int stat_matched_bases = 0;
 
     public static void measurePhotons(Photon[] photons)
     {
@@ -23,10 +28,23 @@ public class Bob
             if (basis == photons[i].basis)
             {
                 measuredBits[i] = photons[i].bit;
-                continue;
+
+                stat_matched_bases++;
+            }
+            else
+            {
+                measuredBits[i] = Random.generateBit();
             }
 
-            measuredBits[i] = Random.generateBit();
+            stat_total_bases++;
+
         }
+
+        sendStatistics();
+    }
+
+    private static void sendStatistics()
+    {
+        Statistics.setBasisMatchRate((double) stat_matched_bases / stat_total_bases);
     }
 }

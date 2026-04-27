@@ -67,7 +67,7 @@ public class Statistics
                 | Final key length             | %s
                 | Efficiency                   | %.1f%%
                 |------------------------------|
-                | Status                       | %s
+                | Program status               | %s
                 |------------------------------|
                 
                 """,

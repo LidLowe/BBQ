@@ -5,70 +5,45 @@ import quantum.Basis;
 
 import java.util.ArrayList;
 import java.util.Random;
-import java.util.Timer;
 
 public class BB84
 {
-    private static final boolean EVE_ENABLED = false;
-    private static final int BIT_LENGTH = 1000;
-    private static final double CHECK_VAL_NUM = 0.15;
-    private static final double ERROR_THRESHOLD = 0.11;
-
     private static int stat_sifted_len;
     private static int stat_total_bits_checked;
     private static double stat_error_rate;
     private static int stat_final_len;
 
-    public static boolean action()
+    public static boolean action(boolean EVE_ENABLED, int BIT_LENGTH, double CHECK_VAL_NUM, double ERROR_THRESHOLD)
     {
         long initTime = System.nanoTime();
-        System.out.printf("[%s] Alice is transmitting photons\n", initTime - System.nanoTime());
+        System.out.printf("[%.1f ms] Program initialized\n", (System.nanoTime() - initTime) / 1_000_000.0);
+
 
         /*
             Initialization
          */
-
-
         Alice.generatePhotons(BIT_LENGTH);
-        System.out.printf("[%s] Alice is generated photons\n", System.nanoTime());
+        System.out.printf("[%.1f ms] Alice generated photons\n", (System.nanoTime() - initTime) / 1_000_000.0);
 
         if (EVE_ENABLED)
         {
-            System.out.print("""
-                Eve is ENABLED
-                Initializing: Eve
-                Eve is intercepting Alice's photons
-                
-                Initializing: Bob
-                Bob is receiving Eve's photons
-                
-                """);
             Eve.intercept(Alice.photons);
+            System.out.printf("[%.1f ms] Eve intercepted and regenerated photons\n", (System.nanoTime() - initTime) / 1_000_000.0);
+
             Bob.measurePhotons(Eve.newPhotons);
+            System.out.printf("[%.1f ms] Bob measured photons\n", (System.nanoTime() - initTime) / 1_000_000.0);
         }
         else
         {
-            System.out.print("""
-                Eve is DISABLED
-                
-                Initializing: Bob
-                Bob is receiving Alice's photons
-                
-                """);
             Bob.measurePhotons(Alice.photons);
+            System.out.printf("[%.1f ms] Bob measured photons\n", (System.nanoTime() - initTime) / 1_000_000.0);
         }
 
 
         /*
             Creating Sifted
          */
-        System.out.print("""
-            Eve is ENABLED
-            Eve is intercepting Alice's photons
-                
-            Bob is receiving Eve's photons
-                
-            """);
+        System.out.printf("[%.1f ms] Creating sifted...\n", (System.nanoTime() - initTime) / 1_000_000.0);
         ArrayList<Integer> indexes = new ArrayList<>();
 
         for (int i = 0; i < BIT_LENGTH; i++)
@@ -90,10 +65,15 @@ public class BB84
             bobSifted.add(Bob.measuredBits[index]);
         }
 
+        System.out.printf("[%.1f ms] Sifted has been created\n", (System.nanoTime() - initTime) / 1_000_000.0);
+
+
 
         /*
             Taking random 15% bits from sifted
          */
+        System.out.printf("[%.1f ms] Taking random %d bits from sifted\n", (System.nanoTime() - initTime) / 1_000_000.0, (int) (CHECK_VAL_NUM * 100));
+
         stat_sifted_len = indexes.size();
         boolean[] indexMap = new boolean[stat_sifted_len];
 
@@ -122,6 +102,8 @@ public class BB84
         /*
             Deleting publicised bits
          */
+        System.out.printf("[%.1f ms] Cleaning sifted\n", (System.nanoTime() - initTime) / 1_000_000.0);
+
         ArrayList<Integer> aliceCheckedSifted = new ArrayList<>();
         ArrayList<Integer> bobCheckedSifted = new ArrayList<>();
 
@@ -138,12 +120,15 @@ public class BB84
         /*
             Error checking
          */
-        System.out.printf("\nstat_mismatch_bits: %s\n", stat_mismatch_bits);
+        System.out.printf("[%.1f ms] Checking error rate\n", (System.nanoTime() - initTime) / 1_000_000.0);
+
         stat_error_rate = (double) (stat_mismatch_bits) / stat_total_bits_checked;
         if (stat_error_rate > ERROR_THRESHOLD)
         {
-            System.out.println("Aborting...");
+            System.out.printf("[%.1f ms] Too many errors. Aborting...\n", (System.nanoTime() - initTime) / 1_000_000.0);
             sendStatistics();
+            Statistics.showStatistics();
+
             return false;
         }
 
@@ -151,6 +136,8 @@ public class BB84
         /*
             Privacy amplification
          */
+        System.out.printf("[%.1f ms] Amplifying\n", (System.nanoTime() - initTime) / 1_000_000.0);
+
         int checkedSiftedLen = aliceCheckedSifted.size();
         ArrayList<Integer> aliceResult = new ArrayList<>();
         ArrayList<Integer> bobResult = new ArrayList<>();
@@ -162,14 +149,16 @@ public class BB84
         }
 
         stat_final_len = aliceResult.size();
+
+        Statistics.setTotalPhotons(BIT_LENGTH);
         sendStatistics();
+        Statistics.showStatistics();
 
         return true;
     }
 
     private static void sendStatistics()
     {
-        Statistics.setTotalPhotons(BIT_LENGTH);
         Statistics.setSiftedLen(stat_sifted_len);
         Statistics.setTotalBitsChecked(stat_total_bits_checked);
         Statistics.setErrorRate(stat_error_rate);

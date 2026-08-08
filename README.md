@@ -22,11 +22,6 @@ find . -name "*.java" | xargs javac
 java Main
 ```
 
-## How It Works
-
-*(Optional section — стоит добавить пару строк: кто такие Alice/Bob/Eve,
-что симулируется — key exchange, eavesdropping detection, QBER и т.д.)*
-
 ## License
 
 MIT

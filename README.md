@@ -8,7 +8,7 @@ with any eavesdropping attempt being physically detectable.
 
 ## Getting Started
 
-**Prerequisites:** Java (JDK 8+)
+**Prerequisites:** Java (JDK 17+)
 
 ```bash
 # 1. Clone the repository
